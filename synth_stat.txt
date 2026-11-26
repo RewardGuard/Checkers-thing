@@ -1,0 +1,51 @@
+
+6. Printing statistics.
+
+=== ck_engine ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     3165        - wires
+     4010        - wire bits
+       88        - public wires
+      848        - public wire bits
+       18        - ports
+       42        - port bits
+     3566 8.94E+04 cells
+       50   878.08   gf180mcu_fd_sc_mcu7t5v0__and2_1
+       17  373.184   gf180mcu_fd_sc_mcu7t5v0__and3_1
+        7   169.03   gf180mcu_fd_sc_mcu7t5v0__and4_1
+       95  2085.44   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+      295 5.18E+03   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+      133 3.21E+03   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
+        1   30.733   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
+      186 3.67E+03   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+      338  2967.91   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+      361 2.69E+04   gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+       58 4.58E+03   gf180mcu_fd_sc_mcu7t5v0__dffsnq_1
+      210 5.99E+03   gf180mcu_fd_sc_mcu7t5v0__mux2_1
+       81 5.69E+03   gf180mcu_fd_sc_mcu7t5v0__mux4_1
+      584 6.41E+03   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+       91  1.4E+03   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+       22   434.65   gf180mcu_fd_sc_mcu7t5v0__nand4_1
+      362 4.77E+03   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+       60 1.05E+03   gf180mcu_fd_sc_mcu7t5v0__nor3_1
+       54 1.19E+03   gf180mcu_fd_sc_mcu7t5v0__nor4_1
+       61 1.34E+03   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+      162 2.84E+03   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+       67 1.76E+03   gf180mcu_fd_sc_mcu7t5v0__oai221_1
+        1   32.928   gf180mcu_fd_sc_mcu7t5v0__oai222_1
+      103 2.26E+03   gf180mcu_fd_sc_mcu7t5v0__oai22_1
+       77 1.86E+03   gf180mcu_fd_sc_mcu7t5v0__oai31_1
+       11  289.766   gf180mcu_fd_sc_mcu7t5v0__oai32_1
+       30  526.848   gf180mcu_fd_sc_mcu7t5v0__or2_1
+       13  285.376   gf180mcu_fd_sc_mcu7t5v0__or3_1
+        4   105.37   gf180mcu_fd_sc_mcu7t5v0__or4_1
+        1   28.538   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
+       24  632.218   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+        7  353.427   gf180mcu_fd_sc_mcu7t5v0__xor3_1
+
+   Chip area for module '\ck_engine': 89355.616000
+     of which used for sequential elements: 31527.462400 (35.28%)
+

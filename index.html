@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damas inglesas · Verilog</title>
+<style>
+  :root { --bg:#f6f1e7; --ink:#2b2b2b; --muted:#8a8478; --light:#f0dcb4; --dark:#8b5a2b;
+          --red:#c8382e; --blue:#2c6fd1; --hi:#f2c744; --ok:#3aa655; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#1d1f23; --ink:#e8e6e1; --muted:#9a9488; --light:#c9ad7a; --dark:#5b3a1a; }
+  }
+  :root[data-theme="dark"] { --bg:#1d1f23; --ink:#e8e6e1; --muted:#9a9488; --light:#c9ad7a; --dark:#5b3a1a; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: system-ui, sans-serif; }
+  main { max-width: 620px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; margin: 4px 0 10px; }
+  #status { min-height: 1.5em; margin: 8px 0; font-size: 15px; }
+  #board { width: 100%; height: auto; display: block; touch-action: manipulation; }
+  .sq-l { fill: var(--light); }
+  .sq-d { fill: var(--dark); }
+  .hi { fill: var(--hi); opacity: .55; }
+  .last { fill: none; stroke: var(--hi); stroke-width: .12; }
+  .tgt { fill: var(--ok); opacity: .55; cursor: pointer; }
+  .sq-d.clickable { cursor: pointer; }
+  .man-r { fill: var(--red); stroke: #6d1a15; stroke-width: .05; pointer-events: none; }
+  .man-b { fill: var(--blue); stroke: #15386b; stroke-width: .05; pointer-events: none; }
+  .crown { fill: #fff3b0; font: .42px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  button { font: inherit; padding: 8px 14px; margin: 4px 6px 4px 0; border-radius: 8px; border: 1px solid var(--muted);
+           background: transparent; color: var(--ink); cursor: pointer; }
+  button:disabled { opacity: .4; cursor: default; }
+  .legend { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+  .dot { display:inline-block; width:11px; height:11px; border-radius:50%; vertical-align:-1px; margin-right:4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Damas inglesas · motor en Verilog</h1>
+  <div>
+    <button id="endbtn">Terminar turno</button>
+    <button id="newbtn">Nueva partida</button>
+  </div>
+  <div id="status">Cargando...</div>
+  <svg id="board" viewBox="-0.1 -0.1 8.2 8.2" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="legend">
+    <span class="dot" style="background:var(--blue)"></span>tú (azul, bajas por la parte de arriba)
+    &nbsp;&nbsp;<span class="dot" style="background:var(--red)"></span>motor (Verilog, rojo)<br>
+    Toca una ficha azul y luego un destino verde. Si puedes capturar, debes hacerlo. Tras una captura, la misma ficha puede seguir capturando; si no, pulsa "Terminar turno".
+  </div>
+</main>
+<script>
+const svg = document.getElementById('board');
+const statusEl = document.getElementById('status');
+const endBtn = document.getElementById('endbtn');
+const newBtn = document.getElementById('newbtn');
+let st = null;
+let selected = null;
+let busy = false;
+const SQ_CODE_RED = [1, 2];
+const SQ_CODE_BLUE = [3, 4];
+
+function centre(rc) { return [rc[1] + 0.5, rc[0] + 0.5]; }
+
+function draw() {
+  if (!st) return;
+  const targets = new Map();
+  if (selected !== null) {
+    st.moves.filter(m => m[0] === selected).forEach(m => targets.set(m[1], m));
+  }
+  const lastTo = new Set((st.last || []).map(m => m[1]));
+  const canSelect = (i) => st.turn === 'H' && SQ_CODE_BLUE.includes(st.board[i]) &&
+                           (st.cont === null || st.cont === i);
+  let html = '';
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    html += `<rect class="${(r + c) % 2 ? 'sq-d' : 'sq-l'}" x="${c}" y="${r}" width="1" height="1"/>`;
+  }
+  st.squares.forEach((rc, i) => {
+    const [cx, cy] = centre(rc);
+    const [r, c] = rc;
+    if (selected === i) html += `<rect class="hi" x="${c}" y="${r}" width="1" height="1"/>`;
+    if (lastTo.has(i)) html += `<rect class="last" x="${c + .05}" y="${r + .05}" width=".9" height=".9"/>`;
+    if (targets.has(i)) html += `<circle class="tgt" cx="${cx}" cy="${cy}" r=".22" data-t="${i}"/>`;
+    if (canSelect(i)) html += `<rect class="sq-d clickable" x="${c}" y="${r}" width="1" height="1" fill="transparent" data-i="${i}"/>`;
+    else if ((r + c) % 2) html += `<rect fill="transparent" x="${c}" y="${r}" width="1" height="1" data-i="${i}"/>`;
+    const p = st.board[i];
+    if (p) {
+      const cls = SQ_CODE_RED.includes(p) ? 'man-r' : 'man-b';
+      html += `<circle class="${cls}" cx="${cx}" cy="${cy}" r=".36"/>`;
+      if (p === 2 || p === 4) html += `<text class="crown" x="${cx}" y="${cy}">K</text>`;
+    }
+  });
+  svg.innerHTML = html;
+  svg.querySelectorAll('[data-i]').forEach(el => el.addEventListener('click', () => onCell(+el.dataset.i)));
+  svg.querySelectorAll('[data-t]').forEach(el => el.addEventListener('click', () => onCell(+el.dataset.t)));
+
+  let msg = '';
+  if (st.winner === 'engine') msg = 'Gano el motor.';
+  else if (st.winner === 'human') msg = 'Ganaste.';
+  else if (st.winner === 'draw') msg = 'Empate.';
+  else if (st.winner === 'error') msg = 'Error en el motor (mira la consola del servidor).';
+  else if (st.problem) msg = 'Aviso: ' + st.problem;
+  else if (busy) msg = 'El motor está pensando...';
+  else if (st.turn === 'H') {
+    msg = st.cont !== null ? 'Puedes seguir capturando con la misma ficha o terminar el turno.'
+                           : (st.moves.some(m => m[2]) ? 'Tienes captura obligatoria.' : 'Tu turno: toca una ficha azul.');
+  }
+  statusEl.textContent = msg;
+  endBtn.disabled = busy || st.turn !== 'H' || st.cont === null;
+}
+
+function onCell(i) {
+  if (busy || !st || st.turn !== 'H') return;
+  const m = st.moves.find(x => x[0] === selected && x[1] === i);
+  if (selected !== null && m) { play(selected, i); return; }
+  if (st.cont !== null) return;
+  if (SQ_CODE_BLUE.includes(st.board[i]) && st.moves.some(x => x[0] === i)) {
+    selected = (selected === i) ? null : i;
+  } else {
+    selected = null;
+  }
+  draw();
+}
+
+async function post(path, body) {
+  busy = true; draw();
+  try {
+    const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+    st = await r.json();
+  } catch (e) {
+    statusEl.textContent = 'No se pudo hablar con el servidor.';
+  } finally {
+    busy = false;
+    selected = st && st.cont !== null ? st.cont : null;
+    draw();
+  }
+}
+
+function play(from, to) {
+  post('/api/move', { from, to });
+}
+
+endBtn.addEventListener('click', () => post('/api/end'));
+newBtn.addEventListener('click', () => post('/api/new'));
+
+async function load() {
+  const r = await fetch('/api/state');
+  st = await r.json();
+  selected = st.cont !== null ? st.cont : null;
+  draw();
+}
+load();
+</script>
+</body>
+</html>
