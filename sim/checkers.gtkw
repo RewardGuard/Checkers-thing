@@ -1,0 +1,21 @@
+[dumpfile] "checkers.vcd"
+[timestart] 0
+[size] 1600 900
+[signals]
+[color] 2
+tb_checkers.dut.turno
+tb_checkers.dut.sel
+tb_checkers.dut.chain
+tb_checkers.dut.cursor_x[2:0]
+tb_checkers.dut.cursor_y[2:0]
+tb_checkers.dut.hv
+tb_checkers.dut.hfrom[5:0]
+tb_checkers.dut.hto[5:0]
+tb_checkers.dut.hjump
+tb_checkers.dut.hend
+tb_checkers.dut.ia_valid
+tb_checkers.dut.ia_from[5:0]
+tb_checkers.dut.ia_to[5:0]
+tb_checkers.dut.ia_jump
+tb_checkers.dut.ia_end
+tb_checkers.dut.moves_cnt[9:0]

@@ -2,4 +2,8 @@ __pycache__/
 *.pyc
 ck_harness
 obj_*/
-server.log
+harness/obj/
+sim/*.vcd
+sim/*.log
+sim/obj_*/
+librelane/runs/

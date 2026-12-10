@@ -1,37 +1,72 @@
-# Damas inglesas en Verilog
+# Damas inglesas en Verilog (GF180MCU) - equipo GCDS
 
-Motor de damas inglesas (8×8, captura obligatoria, cadenas de saltos y coronación) escrito en Verilog, con un tablero jugable en el navegador.
+Damas inglesas 8x8 (captura obligatoria, cadenas de saltos, coronacion) con salida VGA y una IA
+Monte Carlo en hardware. Los fuentes que se deben revisar estan en `rtl/` (RTL) y `tb/` (testbench).
 
-- `ck_engine.v`: el motor. Elige sus jugadas con una búsqueda Monte Carlo: para cada jugada legal, 20 partidas simuladas de 7 jugadas; puntúa capturas propias menos las del rival.
-- `ck_top.v`, `ck_main.cpp`: arnés que compila el motor con Verilator y habla por tuberías.
-- `ck_rules.py`: reglas en Python, independientes del Verilog; comprueban cada jugada del motor.
-- `gen_tables.py`: genera `ck_tables.vh` (tablas de casillas).
-- `play_server.py` + `index.html`: servidor y tablero en el navegador.
-- `test_selfplay.py`: partidas automáticas que verifican que todas las jugadas del motor son legales.
+## Jerarquia de modulos (`docs/diagrama_modulos.svg`)
 
-## Jugar
+```
+checkers                 rtl/checkers.v        top: tablero, cursor, reglas del humano, turnos
+ |- vga_controller       rtl/vga_controller.v  temporizacion VGA 640x480
+ |- checkers_vga         rtl/checkers_vga.v    pixeles del tablero
+ |- ck_capture (x2)      rtl/ck_capture.v      capturas en el tablero (captura obligatoria, cadenas)
+ |- ck_move_check        rtl/ck_move_check.v   jugada legal del humano
+ '- ia_minimax            rtl/ia_minimax.v      adaptador de la IA (tablero 64 <-> 32 casillas)
+     '- ck_engine         rtl/ck_engine.v       motor: protocolo
+         '- ck_search     rtl/ck_search.v       FSM Monte Carlo, tableros, 20 partidas x 7 jugadas
+             |- ck_lfsr   rtl/ck_lfsr.v         numeros aleatorios
+             |- ck_cand   rtl/ck_cand.v (x2)    evaluador de paso/salto legal
+             '- ck_apply  rtl/ck_apply.v (x3)   aplica una jugada y corona
+```
+Tablas generadas: `rtl/ck_tables.vh` (casillas, saltos) y `rtl/ck_map.vh` (64 <-> 32). Se regeneran con `make tables`.
 
-Requiere Verilator y Python 3.
+## Archivos
+
+| Ruta | Que es |
+|---|---|
+| `rtl/` | RTL en Verilog (lo obligatorio) |
+| `tb/tb_checkers.v` | testbench del tablero completo: jugada ilegal (se rechaza), jugada legal y respuesta de la IA. Ondas en `sim/checkers.vcd` |
+| `tb/tb_vga.v` | testbench VGA: un cuadro 800x525, pixeles visibles y pulsos de sincronia. Ondas en `sim/vga.vcd` |
+| `tools/ck_rules.py` | reglas de las damas en Python, independientes del Verilog (para verificar) |
+| `tools/test_selfplay.py` | partidas automaticas: el motor contra un humano aleatorio, verificando que TODAS sus jugadas son legales |
+| `tools/gen_tables.py` | genera `rtl/ck_tables.vh` y `rtl/ck_map.vh` |
+| `harness/` | arnes en C++ (Verilator) del motor, para `test_selfplay.py` |
+| `sim/checkers.gtkw` | senales ya elegidas para abrir las ondas en GTKWave |
+| `librelane/config.json` | configuracion de LibreLane (GF180MCU D, celdas 7t5v0) |
+| `docs/` | diagrama de modulos y resumen del resultado de LibreLane (`signoff.md`) |
+| `gds/checkers_16MHz.gds` | GDS de este RTL (ver "Resultado fisico") |
+
+## Como correr (requiere verilator y python3; gtkwave solo para ver ondas)
 
 ```bash
-python3 gen_tables.py
-verilator --cc --exe --build -Wno-fatal -Wno-lint -Wno-style -I. --top-module ck_top ck_top.v ck_engine.v ck_main.cpp -Mdir obj_h -o ck_harness
-cp obj_h/ck_harness ./ck_harness
-python3 play_server.py        # abre http://localhost:8000
+make tb_vga        # testbench VGA
+make tb_checkers   # testbench del tablero (genera sim/checkers.vcd)
+make selfplay      # partidas automaticas, comprueba legalidad de cada jugada del motor
+make test          # las tres
+make waves         # abre sim/checkers.vcd en GTKWave
+make clean
 ```
+Resultado esperado: `frame: ... errors=0`; `after illegal try: board[41]=0 ... board[40]=1`; y todas las
+partidas de `selfplay` con `errors=0`.
 
-Eres azul (arriba) y el motor es rojo (mueve primero).
+## Resultado fisico (LibreLane, `docs/signoff.md`)
 
-## Pruebas
+- DRC (Magic) 0, LVS 0, XOR 0, antenas 0. Area: 0.32 mm2 de celdas, 0.73 mm2 de die.
+- Timing: a 40 ns NO cierra en la esquina lenta (ss, 125 C, 4.5 V): -17.3 ns. Medido con OpenSTA sobre el mismo
+  layout, a 62 ns (16 MHz) cierra con +4.7 ns. Es decir, este GDS es valido hasta unos 16 MHz.
+- No se ejecuto el DRC de KLayout (falta `KLAYOUT_DRC_RUNSET`).
+- Limite: el VGA 640x480 a 60 Hz necesita ~25 MHz de pixel; a 16 MHz no cumple la norma VGA.
 
-```bash
-python3 test_selfplay.py 30 1 random   # 30 partidas contra un humano aleatorio
-python3 test_selfplay.py 15 500 greedy
-```
+## Limitaciones conocidas
 
-## Limitaciones
+- Las 20 muestras por jugada se hacen a nivel de sub-jugada (cada captura cuenta 1), asi que empatan.
+- Las simulaciones de la IA alternan jugadas sin respetar la obligacion de seguir una cadena de saltos.
+- Solo se probo contra rivales debiles (aleatorio y uno que prefiere coronar).
+- Los botones no tienen antirrebote ni hay pines asignados.
 
-- Las 20 muestras por jugada se hacen a nivel de sub-jugada: cada captura cuenta 1, así que las muestras empatan. Puntuar la cadena completa de capturas está pendiente.
-- Las simulaciones alternan jugadas sin respetar la obligación de seguir una cadena de saltos.
-- Solo se han medido partidas contra rivales débiles (aleatorio y uno que prefiere coronar).
-- Área en GF180 (yosys, lib 7t 5V0): unos 0,089 mm² de celdas estándar.
+## Archivos antiguos en la raiz del repo
+
+`checkers.v`, `ck_engine.v`, `ck_top.v`, `ck_main.cpp`, `ck_tables.vh`, `gen_tables.py`, `ck_rules.py`, `test_selfplay.py`,
+`index.html`, `play_server.py` y `synth_stat.txt` son versiones anteriores (motor en un solo archivo y servidor web).
+La version vigente y modular es la de `rtl/`, `tb/` y `tools/`. `checkers.gds` de la raiz viene de otra
+corrida de LibreLane del laboratorio.

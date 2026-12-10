@@ -1,0 +1,41 @@
+{
+  "DESIGN_NAME": "checkers",
+  "VERILOG_FILES": [
+    "dir::../rtl/checkers.v",
+    "dir::../rtl/checkers_vga.v",
+    "dir::../rtl/vga_controller.v",
+    "dir::../rtl/ck_capture.v",
+    "dir::../rtl/ck_move_check.v",
+    "dir::../rtl/ia_minimax.v",
+    "dir::../rtl/ck_engine.v",
+    "dir::../rtl/ck_search.v",
+    "dir::../rtl/ck_cand.v",
+    "dir::../rtl/ck_apply.v",
+    "dir::../rtl/ck_lfsr.v"
+  ],
+  "CLOCK_PORT": "clk_sys",
+  "CLOCK_PERIOD": 40,
+  "PDK": "gf180mcuD",
+  "STD_CELL_LIBRARY": "gf180mcu_fd_sc_mcu7t5v0",
+  "FP_SIZING": "relative",
+  "FP_CORE_UTIL": 35,
+  "PL_TARGET_DENSITY_PCT": 50,
+  "RUN_LINTER": false,
+  "EXTRA_EXCLUDED_CELLS": [
+    "gf180mcu_fd_sc_mcu7t5v0__dlya_1",
+    "gf180mcu_fd_sc_mcu7t5v0__dlya_2",
+    "gf180mcu_fd_sc_mcu7t5v0__dlya_4",
+    "gf180mcu_fd_sc_mcu7t5v0__dlyb_1",
+    "gf180mcu_fd_sc_mcu7t5v0__dlyb_2",
+    "gf180mcu_fd_sc_mcu7t5v0__dlyb_4",
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1",
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_2",
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_4",
+    "gf180mcu_fd_sc_mcu7t5v0__dlyd_1",
+    "gf180mcu_fd_sc_mcu7t5v0__dlyd_2",
+    "gf180mcu_fd_sc_mcu7t5v0__dlyd_4"
+  ],
+  "RSZ_CORNERS": [
+    "nom_ss_125C_4v50"
+  ]
+}
