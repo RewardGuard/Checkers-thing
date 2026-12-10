@@ -1,0 +1,4 @@
+ln -s /datauser/common_info/uvmenv_handson/mini_alu/adder_nbit.v adder_nbit.v && \
+ln -s /datauser/common_info/uvmenv_handson/mini_alu/alu_seq_top.v alu_seq_top.v && \
+ln -s /datauser/common_info/uvmenv_handson/mini_alu/decoder7seg.v decoder7seg.v && \
+ln -s /datauser/common_info/uvmenv_handson/mini_alu/full_adder.v full_adder.v

@@ -1,0 +1,5 @@
+cp /datauser/common_info/mini_alu/adder_nbit.v .&& \
+cp /datauser/common_info/mini_alu/alu_seq_top.v . && \
+cp /datauser/common_info/mini_alu/decoder7seg.v . && \
+cp /datauser/common_info/mini_alu/full_adder.v .
+

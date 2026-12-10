@@ -1,0 +1,62 @@
+<top abs_name="top" size="44" coverage="29" cover_percentage="65.91">
+  <alu_seq_top size="44" coverage="29" cover_percentage="65.91" abs_name="top.alu_seq_top">
+    <clk size="2" coverage="2" cover_percentage="100.0" abs_name="top.alu_seq_top.clk" weight="1" at_least="1">
+      <bin0 bin="0" hits="26" abs_name="top.alu_seq_top.clk.bin0" />
+      <bin1 bin="1" hits="25" abs_name="top.alu_seq_top.clk.bin1" />
+    </clk>
+    <rst_n size="2" coverage="2" cover_percentage="100.0" abs_name="top.alu_seq_top.rst_n" weight="1" at_least="1">
+      <bin0 bin="0" hits="29" abs_name="top.alu_seq_top.rst_n.bin0" />
+      <bin1 bin="1" hits="22" abs_name="top.alu_seq_top.rst_n.bin1" />
+    </rst_n>
+    <op size="6" coverage="6" cover_percentage="100.0" abs_name="top.alu_seq_top.op" weight="1" at_least="1">
+      <bin0 bin="0" hits="12" abs_name="top.alu_seq_top.op.bin0" />
+      <bin1 bin="1" hits="7" abs_name="top.alu_seq_top.op.bin1" />
+      <bin2 bin="2" hits="2" abs_name="top.alu_seq_top.op.bin2" />
+      <bin3 bin="3" hits="8" abs_name="top.alu_seq_top.op.bin3" />
+      <bin4 bin="4" hits="3" abs_name="top.alu_seq_top.op.bin4" />
+      <bin5 bin="5" hits="7" abs_name="top.alu_seq_top.op.bin5" />
+    </op>
+    <x size="6" coverage="6" cover_percentage="100.0" abs_name="top.alu_seq_top.x" weight="1" at_least="1">
+      <bin0 bin="0" hits="8" abs_name="top.alu_seq_top.x.bin0" />
+      <bin1 bin="1" hits="8" abs_name="top.alu_seq_top.x.bin1" />
+      <bin2 bin="2" hits="7" abs_name="top.alu_seq_top.x.bin2" />
+      <bin3 bin="3" hits="8" abs_name="top.alu_seq_top.x.bin3" />
+      <bin4 bin="4" hits="7" abs_name="top.alu_seq_top.x.bin4" />
+      <bin5 bin="5" hits="2" abs_name="top.alu_seq_top.x.bin5" />
+    </x>
+    <y size="6" coverage="6" cover_percentage="100.0" abs_name="top.alu_seq_top.y" weight="1" at_least="1">
+      <bin0 bin="0" hits="4" abs_name="top.alu_seq_top.y.bin0" />
+      <bin1 bin="1" hits="7" abs_name="top.alu_seq_top.y.bin1" />
+      <bin2 bin="2" hits="5" abs_name="top.alu_seq_top.y.bin2" />
+      <bin3 bin="3" hits="6" abs_name="top.alu_seq_top.y.bin3" />
+      <bin4 bin="4" hits="10" abs_name="top.alu_seq_top.y.bin4" />
+      <bin5 bin="5" hits="6" abs_name="top.alu_seq_top.y.bin5" />
+    </y>
+    <leds size="14" coverage="0" cover_percentage="0.0" abs_name="top.alu_seq_top.leds" weight="1" at_least="1">
+      <bin0 bin="0" hits="0" abs_name="top.alu_seq_top.leds.bin0" />
+      <bin1 bin="1" hits="0" abs_name="top.alu_seq_top.leds.bin1" />
+      <bin2 bin="2" hits="0" abs_name="top.alu_seq_top.leds.bin2" />
+      <bin3 bin="3" hits="0" abs_name="top.alu_seq_top.leds.bin3" />
+      <bin4 bin="4" hits="0" abs_name="top.alu_seq_top.leds.bin4" />
+      <bin5 bin="5" hits="0" abs_name="top.alu_seq_top.leds.bin5" />
+      <bin6 bin="6" hits="0" abs_name="top.alu_seq_top.leds.bin6" />
+      <bin7 bin="7" hits="0" abs_name="top.alu_seq_top.leds.bin7" />
+      <bin8 bin="8" hits="0" abs_name="top.alu_seq_top.leds.bin8" />
+      <bin9 bin="9" hits="0" abs_name="top.alu_seq_top.leds.bin9" />
+      <bin10 bin="10" hits="0" abs_name="top.alu_seq_top.leds.bin10" />
+      <bin11 bin="11" hits="0" abs_name="top.alu_seq_top.leds.bin11" />
+      <bin12 bin="12" hits="0" abs_name="top.alu_seq_top.leds.bin12" />
+      <bin13 bin="13" hits="0" abs_name="top.alu_seq_top.leds.bin13" />
+    </leds>
+    <alu_reg size="8" coverage="7" cover_percentage="87.5" abs_name="top.alu_seq_top.alu_reg" weight="1" at_least="1">
+      <bin0 bin="0" hits="32" abs_name="top.alu_seq_top.alu_reg.bin0" />
+      <bin1 bin="1" hits="1" abs_name="top.alu_seq_top.alu_reg.bin1" />
+      <bin2 bin="2" hits="1" abs_name="top.alu_seq_top.alu_reg.bin2" />
+      <bin3 bin="3" hits="1" abs_name="top.alu_seq_top.alu_reg.bin3" />
+      <bin4 bin="4" hits="2" abs_name="top.alu_seq_top.alu_reg.bin4" />
+      <bin5 bin="5" hits="0" abs_name="top.alu_seq_top.alu_reg.bin5" />
+      <bin6 bin="6" hits="4" abs_name="top.alu_seq_top.alu_reg.bin6" />
+      <bin7 bin="7" hits="2" abs_name="top.alu_seq_top.alu_reg.bin7" />
+    </alu_reg>
+  </alu_seq_top>
+</top>

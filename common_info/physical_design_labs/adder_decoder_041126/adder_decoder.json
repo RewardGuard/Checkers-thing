@@ -1,0 +1,11 @@
+{
+	"DESIGN_NAME": "adder_decoder",
+	"VERILOG_FILES": "dir::src/*.v",
+	"RUN_CTS": false,
+	"QUIT_ON_TIMING_VIOLATIONS": false,
+	"IO_PIN_ORDER_CFG": "dir::pin_order.cfg",
+	"FP_SIZING": "absolute",
+	"DIE_AREA": "0 0 110 110",
+	"PL_TARGET_DENSITY": "45"
+}
+

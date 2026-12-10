@@ -1,0 +1,11 @@
+{
+	"DESIGN_NAME": "",
+	"VERILOG_FILES": "dir::src/",
+	"RUN_CTS": false,
+	"QUIT_ON_TIMING_VIOLATIONS": false,
+	"IO_PIN_ORDER_CFG": "",
+	"FP_SIZING": "absolute",
+	"DIE_AREA": "",
+	"PL_TARGET_DENSITY": "45"
+}
+
