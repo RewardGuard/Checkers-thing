@@ -1,0 +1,7 @@
+{
+  "DESIGN_NAME": "checkers",
+  "VERILOG_FILES": ["dir::checkers_environment.v", "dir::ck_engine.v", "dir::vga_controller.v"],
+  "VERILOG_INCLUDE_DIRS": ["dir::"],
+  "CLOCK_PORT": "clk_sys",
+  "CLOCK_PERIOD": 20
+}
